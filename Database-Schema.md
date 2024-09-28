@@ -14,11 +14,11 @@ CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     is_verified BOOLEAN DEFAULT FALSE,
     name VARCHAR(255) NOT NULL,
-    otp VARCHAR(6),
+    otp VARCHAR(10),
     otp_expiry TIMESTAMP,
     password VARCHAR(255) NOT NULL,
-    phone VARCHAR(20),
-    rating INTEGER DEFAULT 0 CHECK(rating >= 1 AND rating <= 5),
+    phone UNIQUE VARCHAR(20),
+    rating NUMERIC(10, 8) DEFAULT 0 CHECK(rating >= 0 AND rating <= 5),
     skills TEXT[],
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -63,7 +63,9 @@ CREATE TABLE posts (
     status VARCHAR(255) NOT NULL CHECK(status IN ('accepted', 'completed', 'pending')),
     is_urgent BOOLEAN NOT NULL DEFAULT FALSE,
     assigned_to INTEGER,
-    content TEXT NOT NULL,
+    media_url TEXT,
+    media_type TEXT,
+    caption TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id),
@@ -128,7 +130,7 @@ CREATE TABLE notifications (
 -- Indexing on frequently used columns in WHERE, JOIN, and ORDER BY clauses
 
 -- users table
-CREATE INDEX idx_users_name ON users(id);
+CREATE INDEX idx_users_id ON users(id);
 CREATE INDEX idx_users_email ON users(email);
 CREATE INDEX idx_users_phone ON users(phone);
 
