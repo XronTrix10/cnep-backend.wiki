@@ -17,7 +17,7 @@ CREATE TABLE users (
     otp VARCHAR(10),
     otp_expiry TIMESTAMP,
     password VARCHAR(255) NOT NULL,
-    phone UNIQUE VARCHAR(20),
+    phone VARCHAR(20) UNIQUE,
     rating NUMERIC(10, 8) DEFAULT 0 CHECK(rating >= 0 AND rating <= 5),
     skills TEXT[],
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
