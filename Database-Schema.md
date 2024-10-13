@@ -44,6 +44,8 @@ CREATE TABLE badges (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Button Text - "Partner Up"
+
 CREATE TABLE partners (
     id SERIAL PRIMARY KEY,
     sender_id INTEGER NOT NULL,
