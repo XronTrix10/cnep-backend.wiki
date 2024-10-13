@@ -48,7 +48,7 @@ CREATE TABLE connections (
     id SERIAL PRIMARY KEY,
     sender_id INTEGER NOT NULL,
     receiver_id INTEGER NOT NULL,
-    status VARCHAR(255) NOT NULL CHECK(status IN ('pending', 'accepted', 'declined', 'deleted')),
+    status VARCHAR(255) NOT NULL CHECK(status IN ('pending', 'accepted', 'declined')),
     sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (sender_id) REFERENCES users(id),
