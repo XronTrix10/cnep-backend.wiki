@@ -1,4 +1,4 @@
-# PostgreSQL Schema for CNEP
+# PostgreSQL Database Schema
 
 <br>
 
@@ -130,7 +130,7 @@ CREATE TABLE notifications (
 );
 ```
 
-# Indexes for SQL
+# Indexes for PostgreSQl
 
 ```sql
 -- Indexing on frequently used columns in WHERE, JOIN, and ORDER BY clauses
