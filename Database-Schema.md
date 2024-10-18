@@ -9,8 +9,6 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     designation VARCHAR(255),
     email VARCHAR(255) UNIQUE NOT NULL,
-    helped_others_count INTEGER DEFAULT 0,
-    help_received_count INTEGER DEFAULT 0,
     id SERIAL PRIMARY KEY,
     is_verified BOOLEAN DEFAULT FALSE,
     name VARCHAR(255) NOT NULL,
