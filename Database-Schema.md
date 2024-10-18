@@ -4,20 +4,20 @@
 
 ```sql
 CREATE TABLE users (
-    address TEXT,
-    badges INTEGER[],
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    designation VARCHAR(255),
-    email VARCHAR(255) UNIQUE NOT NULL,
     id SERIAL PRIMARY KEY,
-    is_verified BOOLEAN DEFAULT FALSE,
     name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    address TEXT,
+    designation VARCHAR(255),
+    phone VARCHAR(20),
+    badges INTEGER[],
+    topics INTEGER[],
     otp VARCHAR(10),
     otp_expiry TIMESTAMP,
-    password VARCHAR(255) NOT NULL,
-    phone VARCHAR(20),
+    is_verified BOOLEAN DEFAULT FALSE,
     rating NUMERIC(10, 8) DEFAULT 0 CHECK(rating >= 0 AND rating <= 5),
-    skills TEXT[],
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
