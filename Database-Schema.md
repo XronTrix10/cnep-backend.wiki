@@ -23,6 +23,17 @@ CREATE TABLE users (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE helps (
+    id SERIAL PRIMARY KEY,
+    receiver_id INTEGER NOT NULL,
+    sender_id INTEGER NOT NULL,
+    post_id INTEGER NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (receiver_id) REFERENCES users(id),
+    FOREIGN KEY (sender_id) REFERENCES users(id),
+    FOREIGN KEY (post_id) REFERENCES posts(id)
+);
+
 CREATE TABLE feedbacks (
     id SERIAL PRIMARY KEY,
     receiver_id INTEGER NOT NULL,
@@ -64,6 +75,7 @@ CREATE TABLE posts (
     is_request BOOLEAN NOT NULL DEFAULT FALSE,
     status VARCHAR(255) NOT NULL CHECK(status IN ('accepted', 'completed', 'pending')),
     is_urgent BOOLEAN NOT NULL DEFAULT FALSE,
+    is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
     assigned_to INTEGER,
     media_url TEXT,
     media_type TEXT,
