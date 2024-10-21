@@ -96,7 +96,7 @@ CREATE TABLE post_reactions (
     id BIGSERIAL PRIMARY KEY,
     post_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
-    reaction VARCHAR(10) NOT NULL CHECK(reaction IN ('like', 'wow', 'love', 'angry', 'sad')),
+    is_useful BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (post_id) REFERENCES posts(id),
     FOREIGN KEY (user_id) REFERENCES users(id),
