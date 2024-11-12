@@ -148,6 +148,31 @@ CREATE TABLE notifications (
 );
 ```
 
+# Business Page Schema
+
+```sql
+
+CREATE TABLE businesses (
+    id SERIAL PRIMARY KEY,
+    owner_id INTEGER NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    category TEXT,
+    logo VARCHAR(500),
+    cover_image VARCHAR(500),
+    website VARCHAR(255),
+    contact VARCHAR(20),
+    location TEXT,
+    badges INTEGER[],
+    topics INTEGER[],
+    rating NUMERIC(10, 8) DEFAULT 0 CHECK(rating >= 0 AND rating <= 5),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (owner_id) REFERENCES users(id)
+);
+
+```
+
 # Indexes for PostgreSQl
 
 ```sql
