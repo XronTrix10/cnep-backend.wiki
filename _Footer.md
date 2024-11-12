@@ -1,0 +1,1 @@
+`CNEP Platform © COPYRIGHT 2025`
