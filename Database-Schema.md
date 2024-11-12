@@ -12,12 +12,9 @@ CREATE TABLE users (
     address TEXT,
     designation VARCHAR(255),
     phone VARCHAR(20),
-    badges INTEGER[],
-    topics INTEGER[],
     otp VARCHAR(10),
     otp_expiry TIMESTAMP,
     is_verified BOOLEAN DEFAULT FALSE,
-    rating NUMERIC(10, 8) DEFAULT 0 CHECK(rating >= 0 AND rating <= 5),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
